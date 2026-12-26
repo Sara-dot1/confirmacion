@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>¡Ya tenemos plan! — Invitación Digital</title>
+  <title>¡Ya tenemos plan! — Lunes 28 de diciembre</title>
 
   <!-- Open Graph / Vista previa al compartir -->
-  <meta property="og:title" content="Itinerario confirmado — ¡Ya tenemos plan!" />
-  <meta property="og:description" content="Salvador del Mundo · Pizza Italia San Benito · Parque Bicentenario · Doomsday (Cinemark 4:45 PM)" />
+  <meta property="og:title" content="Itinerario confirmado — Lunes 28 de diciembre" />
+  <meta property="og:description" content="Lunes 28 dic · Salvador del Mundo · Pizza Italia San Benito · Parque Bicentenario · Doomsday (Cinemark 4:45 PM)" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#1C4524" />
 
@@ -111,8 +111,8 @@
 
     .ticket-header p {
       font-size: 0.9rem;
-      opacity: 0.9;
-      font-weight: 400;
+      opacity: 0.92;
+      font-weight: 500;
     }
 
     /* Perforación visual estilo boleto */
@@ -346,7 +346,7 @@
     <section class="ticket" aria-label="Invitación digital">
       <!-- Encabezado -->
       <header class="ticket-header">
-        <span class="badge">Pase Oficial · Itinerario</span>
+        <span class="badge">Lunes 28 de diciembre · Itinerario</span>
         <h1>¡Ya tenemos plan!</h1>
         <p>Solo falta que confirmes tu asistencia para hacerlo oficial.</p>
       </header>
@@ -399,13 +399,17 @@
       <div id="view-confirmed" class="ticket-body hidden">
         <div class="confirm-check">✓</div>
         <h2 class="confirm-title">¡Cita pactada!</h2>
-        <p class="confirm-subtitle">Tu confirmación ya quedó registrada.</p>
+        <p class="confirm-subtitle">Lunes 28 de diciembre · Confirmación registrada.</p>
 
         <div class="screenshot-box">
           📸 ¡Tómale captura de pantalla a este ticket y mándamela por WhatsApp!
         </div>
 
         <div class="summary-card">
+          <div class="summary-row">
+            <strong>Fecha</strong>
+            <span>Lunes 28 de diciembre</span>
+          </div>
           <div class="summary-row">
             <strong>10:00 AM</strong>
             <span>Salvador del Mundo</span>
@@ -443,13 +447,14 @@
     const btnCalendar = document.getElementById("btn-calendar");
     const notifyStatus = document.getElementById("notify-status");
 
-    // Enlace de Google Calendar
+    // Enlace de Google Calendar (Lunes 28 de diciembre de 2026)
     const calTitle = encodeURIComponent("Plan: Salvador del Mundo · Pizza Italia · Bicentenario · Doomsday");
     const calDetails = encodeURIComponent(
-      "10:00 AM Salvador del Mundo -> Almuerzo en Pizza Italia San Benito -> Paseo por Parque Bicentenario -> 4:45 PM Doomsday en Cinemark."
+      "Lunes 28 de diciembre — 10:00 AM Salvador del Mundo -> Almuerzo en Pizza Italia San Benito -> Paseo por Parque Bicentenario -> 4:45 PM Doomsday en Cinemark."
     );
     const calLocation = encodeURIComponent("San Salvador, El Salvador");
-    btnCalendar.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calTitle}&details=${calDetails}&location=${calLocation}`;
+    const calDates = "20261228T160000Z/20261229T030000Z";
+    btnCalendar.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calTitle}&dates=${calDates}&details=${calDetails}&location=${calLocation}`;
 
     // Enviar notificación automática vía Formspree
     function sendNotification() {
@@ -461,7 +466,8 @@
         },
         body: JSON.stringify({
           estado: "¡Cita confirmada!",
-          mensaje: "Tu amigo confirmó el itinerario: Salvador del Mundo -> Pizza Italia San Benito -> Parque Bicentenario -> Doomsday (Cinemark 4:45 PM).",
+          fecha_plan: "Lunes 28 de diciembre de 2026",
+          mensaje: "Tu amigo confirmó el itinerario del lunes 28 de diciembre: Salvador del Mundo -> Pizza Italia San Benito -> Parque Bicentenario -> Doomsday (Cinemark 4:45 PM).",
           fecha_confirmacion: new Date().toLocaleString()
         })
       })
