@@ -1,1006 +1,554 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>¡Ya tenemos plan! — Invitación Digital</title>
-    <!-- Open Graph / Vista previa al compartir -->
-    <meta property="og:title" content="Itinerario confirmado — Hecho con Gemini" />
-    <meta property="og:description" content="Salvador del Mundo · Pizza Italia San Benito · Bicentenario · Doomsday (Cinemark)" />
-    <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#1C4524" />
-    <!-- Google Fonts: Montserrat -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <style>
-        /* =========================================
-           VARIABLES DE DISEÑO (Verde Bosque / Crema)
-           ========================================= */
-        :root {
-            --bg-cream: #F4E4D3;
-            --bg-cream-deep: #E9D5C0;
-            --card-bg: #FCF7F2;
-            --forest: #1C4524;
-            --forest-dark: #133119;
-            --sage: #DCE6DD;
-            --sage-border: rgba(28, 69, 36, 0.22);
-            --text-main: #133119;
-            --text-muted: #4A5E4E;
-            --border-warm: #DFCDB9;
-            --shadow-card: 0 22px 50px -15px rgba(19, 49, 25, 0.18);
-            --radius-xl: 28px;
-            --radius-lg: 18px;
-            --radius-md: 14px;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: radial-gradient(circle at top left, #FCF7F2 0%, var(--bg-cream) 48%, var(--bg-cream-deep) 100%);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 18px 14px 36px;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Canvas para el confeti */
-        #confetti-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 100;
-        }
-
-        /* Tarjeta principal estilo ticket mobile-first */
-        .app-card {
-            width: 100%;
-            max-width: 440px;
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.85);
-            border-radius: var(--radius-xl);
-            box-shadow: var(--shadow-card);
-            overflow: hidden;
-            position: relative;
-            animation: cardEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        @keyframes cardEnter {
-            from { opacity: 0; transform: translateY(16px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        /* Franja superior */
-        .top-accent {
-            height: 7px;
-            background: linear-gradient(90deg, var(--forest) 0%, var(--forest-dark) 100%);
-        }
-
-        /* Cabecera de la tarjeta */
-        .card-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 18px 22px 6px;
-            gap: 10px;
-        }
-
-        .date-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: var(--sage);
-            color: var(--forest-dark);
-            border: 1px solid var(--sage-border);
-            padding: 6px 12px;
-            border-radius: 999px;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-
-        .edit-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: transparent;
-            border: 1px solid var(--border-warm);
-            color: var(--text-muted);
-            padding: 6px 12px;
-            border-radius: 999px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .edit-btn:hover {
-            background: var(--sage);
-            color: var(--forest);
-            border-color: var(--sage-border);
-        }
-
-        .card-body {
-            padding: 10px 22px 26px;
-        }
-
-        /* Hero / Título */
-        .hero {
-            text-align: center;
-            padding: 10px 0 20px;
-            border-bottom: 1.5px dashed var(--border-warm);
-        }
-
-        .hero-icon {
-            width: 44px;
-            height: 44px;
-            margin: 0 auto 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--sage);
-            border-radius: 14px;
-            color: var(--forest);
-            font-size: 20px;
-        }
-
-        .hero-greeting {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--forest);
-            margin-bottom: 4px;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-
-        .hero-title {
-            font-size: 26px;
-            font-weight: 800;
-            line-height: 1.18;
-            color: var(--forest-dark);
-            margin-bottom: 8px;
-        }
-
-        .hero-subtitle {
-            font-size: 13.5px;
-            line-height: 1.55;
-            color: var(--text-muted);
-            max-width: 330px;
-            margin: 0 auto;
-            font-weight: 500;
-        }
-
-        /* Muescas decorativas estilo ticket */
-        .ticket-divider {
-            position: relative;
-            height: 0;
-        }
-
-        .ticket-notch {
-            position: absolute;
-            top: -11px;
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            background: var(--bg-cream);
-            box-shadow: inset 0 0 0 1px rgba(19, 49, 25, 0.06);
-        }
-
-        .ticket-notch.left { left: -33px; }
-        .ticket-notch.right { right: -33px; }
-
-        /* =========================================
-           LÍNEA DE TIEMPO VERTICAL
-           ========================================= */
-        .timeline {
-            position: relative;
-            margin: 22px 0 24px;
-            padding-left: 4px;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 22px;
-            top: 16px;
-            bottom: 20px;
-            width: 2px;
-            background: linear-gradient(180deg, var(--forest) 0%, var(--sage) 100%);
-            opacity: 0.45;
-        }
-
-        .timeline-item {
-            position: relative;
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-            padding-bottom: 18px;
-            opacity: 0;
-            transform: translateY(10px);
-            animation: stepFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        .timeline-item:last-child {
-            padding-bottom: 0;
-        }
-
-        .timeline-item:nth-child(1) { animation-delay: 0.08s; }
-        .timeline-item:nth-child(2) { animation-delay: 0.18s; }
-        .timeline-item:nth-child(3) { animation-delay: 0.28s; }
-        .timeline-item:nth-child(4) { animation-delay: 0.38s; }
-
-        @keyframes stepFadeIn {
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .timeline-icon {
-            position: relative;
-            z-index: 2;
-            width: 38px;
-            height: 38px;
-            flex-shrink: 0;
-            border-radius: 12px;
-            background: #FFFFFF;
-            border: 1.5px solid var(--border-warm);
-            box-shadow: 0 4px 10px rgba(19, 49, 25, 0.06);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-        }
-
-        .timeline-item.highlight .timeline-icon {
-            background: var(--sage);
-            border-color: var(--sage-border);
-        }
-
-        .timeline-content {
-            flex: 1;
-            padding-top: 1px;
-        }
-
-        .timeline-time {
-            display: inline-block;
-            font-size: 10.5px;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            color: var(--forest);
-            background: var(--sage);
-            padding: 3px 8px;
-            border-radius: 6px;
-            margin-bottom: 4px;
-        }
-
-        .timeline-title {
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--forest-dark);
-            margin-bottom: 2px;
-        }
-
-        .timeline-desc {
-            font-size: 13px;
-            line-height: 1.45;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        /* =========================================
-           BOTONES
-           ========================================= */
-        .actions {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-top: 6px;
-        }
-
-        .btn {
-            width: 100%;
-            border: none;
-            border-radius: var(--radius-md);
-            padding: 14px 18px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 14.5px;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            text-decoration: none;
-            transition: all 0.2s ease;
-        }
-
-        .btn:active {
-            transform: scale(0.98);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--forest) 0%, var(--forest-dark) 100%);
-            color: #FCF7F2;
-            box-shadow: 0 10px 22px -8px rgba(19, 49, 25, 0.5);
-        }
-
-        .btn-primary:hover {
-            filter: brightness(1.08);
-        }
-
-        .btn-secondary {
-            background: var(--sage);
-            color: var(--forest-dark);
-            border: 1.5px solid var(--sage-border);
-            font-size: 13.5px;
-            font-weight: 600;
-        }
-
-        .btn-secondary:hover {
-            background: #CFDCD0;
-        }
-
-        .btn-outline {
-            background: #FFFFFF;
-            color: var(--forest-dark);
-            border: 1.5px solid var(--border-warm);
-            font-size: 13.5px;
-            font-weight: 600;
-        }
-
-        .btn-outline:hover {
-            background: var(--bg-cream);
-        }
-
-        .btn-subtle {
-            background: transparent;
-            color: var(--text-muted);
-            font-size: 12.5px;
-            font-weight: 600;
-            padding: 10px;
-        }
-
-        .btn-subtle:hover {
-            color: var(--forest);
-            text-decoration: underline;
-        }
-
-        /* =========================================
-           VISTA 2: TICKET CONFIRMADO
-           ========================================= */
-        .hidden {
-            display: none !important;
-        }
-
-        .confirmed-badge {
-            width: 58px;
-            height: 58px;
-            border-radius: 50%;
-            background: var(--sage);
-            color: var(--forest);
-            font-size: 28px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 4px auto 12px;
-            border: 2px solid var(--sage-border);
-            box-shadow: 0 8px 18px rgba(28, 69, 36, 0.14);
-        }
-
-        .summary-ticket {
-            background: #FFFFFF;
-            border: 1.5px solid var(--border-warm);
-            border-radius: var(--radius-lg);
-            padding: 14px 16px;
-            margin: 18px 0 14px;
-        }
-
-        .summary-row {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            padding: 8px 0;
-            border-bottom: 1px dashed var(--border-warm);
-            font-size: 13px;
-        }
-
-        .summary-row:last-child {
-            border-bottom: none;
-            padding-bottom: 2px;
-        }
-
-        .summary-row .row-icon {
-            font-size: 16px;
-            line-height: 1.3;
-        }
-
-        .summary-row strong {
-            display: block;
-            color: var(--forest-dark);
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .summary-row span {
-            color: var(--text-muted);
-            font-size: 12px;
-            font-weight: 500;
-        }
-
-        /* Aviso destacado de captura de pantalla */
-        .screenshot-notice {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: var(--sage);
-            border: 1.5px dashed var(--forest);
-            border-radius: var(--radius-md);
-            padding: 12px 14px;
-            margin-bottom: 16px;
-            text-align: left;
-        }
-
-        .screenshot-notice .notice-icon {
-            font-size: 22px;
-            flex-shrink: 0;
-        }
-
-        .screenshot-notice p {
-            font-size: 12.5px;
-            line-height: 1.45;
-            color: var(--forest-dark);
-            font-weight: 500;
-        }
-
-        .screenshot-notice strong {
-            display: block;
-            font-weight: 800;
-            color: var(--forest);
-            margin-bottom: 2px;
-        }
-
-        /* =========================================
-           MODAL DE EDICIÓN
-           ========================================= */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(19, 49, 25, 0.45);
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            z-index: 200;
-        }
-
-        .modal {
-            width: 100%;
-            max-width: 390px;
-            background: var(--card-bg);
-            border-radius: 22px;
-            padding: 20px;
-            box-shadow: 0 24px 60px rgba(19, 49, 25, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.9);
-        }
-
-        .modal-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 16px;
-        }
-
-        .modal-header h3 {
-            font-size: 16px;
-            font-weight: 800;
-            color: var(--forest-dark);
-        }
-
-        .modal-close {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            border: none;
-            background: var(--sage);
-            color: var(--forest-dark);
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .form-group {
-            margin-bottom: 12px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--forest-dark);
-            margin-bottom: 5px;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 10px;
-            border: 1.5px solid var(--border-warm);
-            background: #FFFFFF;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 13.5px;
-            color: var(--forest-dark);
-            outline: none;
-        }
-
-        .form-control:focus {
-            border-color: var(--forest);
-        }
-
-        .modal-footer {
-            display: flex;
-            gap: 10px;
-            margin-top: 16px;
-        }
-
-        /* Toast de notificación */
-        .toast {
-            position: fixed;
-            bottom: 22px;
-            left: 50%;
-            transform: translateX(-50%) translateY(20px);
-            background: var(--forest-dark);
-            color: #FCF7F2;
-            padding: 10px 18px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 600;
-            box-shadow: 0 10px 25px rgba(19, 49, 25, 0.3);
-            opacity: 0;
-            pointer-events: none;
-            transition: all 0.25s ease;
-            z-index: 300;
-            white-space: nowrap;
-        }
-
-        .toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        /* Pie de página discreto */
-        .app-footer {
-            text-align: center;
-            padding: 12px 22px 16px;
-            border-top: 1px dashed var(--border-warm);
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.03em;
-            color: var(--text-muted);
-            opacity: 0.85;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Ya tenemos plan! — Invitación Digital</title>
+
+  <!-- Open Graph / Vista previa al compartir -->
+  <meta property="og:title" content="Itinerario confirmado — ¡Ya tenemos plan!" />
+  <meta property="og:description" content="Salvador del Mundo · Pizza Italia San Benito · Parque Bicentenario · Doomsday (Cinemark 4:45 PM)" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#1C4524" />
+
+  <!-- Google Fonts: Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #F4E4D3;
+      --bg-cream-deep: #E9D6C0;
+      --card-bg: #FCF7F2;
+      --forest: #1C4524;
+      --forest-dark: #133119;
+      --sage: #DCE6DD;
+      --sage-border: rgba(28, 69, 36, 0.22);
+      --text-main: #133119;
+      --text-muted: #4A5E4E;
+      --border-warm: #DFCDB9;
+      --shadow-card: 0 22px 50px -15px rgba(19, 49, 25, 0.18);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(28, 69, 36, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(28, 69, 36, 0.07), transparent 40%),
+        linear-gradient(160deg, var(--bg-cream) 0%, var(--bg-cream-deep) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Tarjeta estilo Ticket */
+    .ticket {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-warm);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ticket-header {
+      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-dark) 100%);
+      color: var(--bg-cream);
+      padding: 28px 26px 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(244, 228, 211, 0.16);
+      border: 1px solid rgba(244, 228, 211, 0.32);
+      color: var(--bg-cream);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .ticket-header h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .ticket-header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      font-weight: 400;
+    }
+
+    /* Perforación visual estilo boleto */
+    .ticket-divider {
+      position: relative;
+      height: 22px;
+      background: var(--card-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ticket-divider::before {
+      content: "";
+      width: calc(100% - 44px);
+      border-top: 2px dashed var(--border-warm);
+    }
+
+    .notch {
+      position: absolute;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      background: var(--bg-cream-deep);
+      border-radius: 50%;
+      transform: translateY(-50%);
+      border: 1px solid var(--border-warm);
+    }
+
+    .notch.left { left: -12px; }
+    .notch.right { right: -12px; }
+
+    .ticket-body {
+      padding: 12px 26px 26px;
+    }
+
+    /* Línea de tiempo vertical */
+    .timeline {
+      position: relative;
+      margin: 8px 0 22px;
+      padding-left: 28px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--sage-border);
+    }
+
+    .stop {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .stop:last-child {
+      margin-bottom: 0;
+    }
+
+    .stop-dot {
+      position: absolute;
+      left: -28px;
+      top: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--forest);
+      border: 3px solid var(--sage);
+      box-shadow: 0 0 0 2px var(--forest);
+    }
+
+    .stop-time {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--forest);
+      background: var(--sage);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .stop-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .stop-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Botones */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--forest);
+      color: var(--bg-cream);
+      box-shadow: 0 10px 22px -10px rgba(28, 69, 36, 0.55);
+    }
+
+    .btn-primary:hover {
+      background: var(--forest-dark);
+    }
+
+    .btn-secondary {
+      background: var(--sage);
+      color: var(--forest-dark);
+      border: 1px solid var(--sage-border);
+    }
+
+    .btn-secondary:hover {
+      background: #cfddd0;
+    }
+
+    /* Vista de Confirmación */
+    .hidden {
+      display: none !important;
+    }
+
+    .confirm-check {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      font-size: 1.7rem;
+      font-weight: 800;
+      border: 2px solid var(--forest);
+    }
+
+    .confirm-title {
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+      margin-bottom: 6px;
+    }
+
+    .confirm-subtitle {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .screenshot-box {
+      background: #efe2d1;
+      border: 1px dashed var(--forest);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--forest-dark);
+      margin-bottom: 18px;
+    }
+
+    .summary-card {
+      background: #fff;
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.84rem;
+      color: var(--text-main);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid #f2e8dc;
+      gap: 12px;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-row strong {
+      color: var(--forest);
+      white-space: nowrap;
+    }
+
+    .toast {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      min-height: 18px;
+    }
+
+    @media (max-width: 420px) {
+      .ticket-header h1 { font-size: 1.45rem; }
+      .ticket-body { padding: 12px 20px 22px; }
+    }
+  </style>
 </head>
 <body>
+  <canvas id="confetti-canvas"></canvas>
 
-    <canvas id="confetti-canvas"></canvas>
+  <main class="app-container">
+    <section class="ticket" aria-label="Invitación digital">
+      <!-- Encabezado -->
+      <header class="ticket-header">
+        <span class="badge">Pase Oficial · Itinerario</span>
+        <h1>¡Ya tenemos plan!</h1>
+        <p>Solo falta que confirmes tu asistencia para hacerlo oficial.</p>
+      </header>
 
-    <main class="app-card">
-        <div class="top-accent"></div>
+      <div class="ticket-divider">
+        <span class="notch left"></span>
+        <span class="notch right"></span>
+      </div>
 
-        <!-- Cabecera -->
-        <header class="card-header">
-            <span id="display-date" class="date-pill">📅 Próxima salida</span>
-            <button type="button" class="edit-btn" onclick="openEditModal()" aria-label="Editar detalles">
-                <span>✏️</span>
-                <span>Editar</span>
-            </button>
-        </header>
+      <!-- Vista 1: Itinerario -->
+      <div id="view-invite" class="ticket-body">
+        <div class="timeline">
+          <div class="stop">
+            <span class="stop-dot"></span>
+            <span class="stop-time">10:00 AM</span>
+            <div class="stop-title">Salvador del Mundo</div>
+            <div class="stop-desc">Punto de encuentro para arrancar el día.</div>
+          </div>
 
-        <div class="card-body">
+          <div class="stop">
+            <span class="stop-dot"></span>
+            <span class="stop-time">Almuerzo</span>
+            <div class="stop-title">Pizza Italia — San Benito</div>
+            <div class="stop-desc">Buena comida y plática tranquila.</div>
+          </div>
 
-            <!-- =========================================
-                 VISTA 1: ITINERARIO DEL PLAN
-                 ========================================= -->
-            <section id="view-invite">
-                <div class="hero">
-                    <div class="hero-icon">🍀</div>
-                    <p id="display-greeting" class="hero-greeting">¡Hey!</p>
-                    <h1 id="display-title" class="hero-title">¡Ya tenemos plan!</h1>
-                    <p id="display-subtitle" class="hero-subtitle">
-                        Itinerario listo de principio a fin. Solo falta que confirmes si te parece bien.
-                    </p>
-                </div>
+          <div class="stop">
+            <span class="stop-dot"></span>
+            <span class="stop-time">Tarde</span>
+            <div class="stop-title">Parque Bicentenario</div>
+            <div class="stop-desc">Caminata relax antes del cine.</div>
+          </div>
 
-                <div class="ticket-divider">
-                    <div class="ticket-notch left"></div>
-                    <div class="ticket-notch right"></div>
-                </div>
-
-                <!-- Línea de tiempo vertical -->
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-icon">📍</div>
-                        <div class="timeline-content">
-                            <span class="timeline-time">10:00 AM</span>
-                            <h3 class="timeline-title">Punto de encuentro</h3>
-                            <p class="timeline-desc">Nos vemos por el Salvador del Mundo.</p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-icon">🍕</div>
-                        <div class="timeline-content">
-                            <span class="timeline-time">Almuerzo</span>
-                            <h3 class="timeline-title">Pizza Italia San Benito</h3>
-                            <p class="timeline-desc">Nos vamos a almorzar ahí.</p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-icon">🌳</div>
-                        <div class="timeline-content">
-                            <span class="timeline-time">Tarde</span>
-                            <h3 class="timeline-title">Parque Bicentenario</h3>
-                            <p class="timeline-desc">Paseo por el Parque Bicentenario mientras se hace hora.</p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item highlight">
-                        <div class="timeline-icon">🎬</div>
-                        <div class="timeline-content">
-                            <span class="timeline-time">4:45 PM</span>
-                            <h3 class="timeline-title">Cinemark</h3>
-                            <p class="timeline-desc">Película Doomsday.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Botones de acción -->
-                <div class="actions">
-                    <button type="button" class="btn btn-primary" onclick="confirmPlan()">
-                        <span>✓</span>
-                        <span>Confirmar plan</span>
-                    </button>
-                    <a id="adjust-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                        <span>💬</span>
-                        <span>Necesito ajustar algo</span>
-                    </a>
-                </div>
-            </section>
-
-            <!-- =========================================
-                 VISTA 2: TICKET CONFIRMADO
-                 ========================================= -->
-            <section id="view-confirmed" class="hidden">
-                <div class="hero">
-                    <div class="confirmed-badge">✓</div>
-                    <h2 class="hero-title">¡Cita pactada!</h2>
-                    <p id="confirmed-subtitle" class="hero-subtitle">
-                        Excelente, ya quedó listo nuestro itinerario.
-                    </p>
-                </div>
-
-                <div class="ticket-divider">
-                    <div class="ticket-notch left"></div>
-                    <div class="ticket-notch right"></div>
-                </div>
-
-                <div class="summary-ticket">
-                    <div class="summary-row">
-                        <span class="row-icon">📅</span>
-                        <div>
-                            <strong id="summary-date">Próxima salida</strong>
-                            <span>De 10:00 AM a 7:30 PM aprox.</span>
-                        </div>
-                    </div>
-                    <div class="summary-row">
-                        <span class="row-icon">📍</span>
-                        <div>
-                            <strong>10:00 AM — Salvador del Mundo</strong>
-                            <span>Punto de encuentro</span>
-                        </div>
-                    </div>
-                    <div class="summary-row">
-                        <span class="row-icon">🍕</span>
-                        <div>
-                            <strong>Almuerzo — Pizza Italia San Benito</strong>
-                            <span>Nos vamos a almorzar ahí</span>
-                        </div>
-                    </div>
-                    <div class="summary-row">
-                        <span class="row-icon">🌳</span>
-                        <div>
-                            <strong>Tarde — Parque Bicentenario</strong>
-                            <span>Paseo mientras se hace hora</span>
-                        </div>
-                    </div>
-                    <div class="summary-row">
-                        <span class="row-icon">🎬</span>
-                        <div>
-                            <strong>4:45 PM — Cinemark</strong>
-                            <span>Película Doomsday</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Aviso destacado de captura -->
-                <div class="screenshot-notice">
-                    <span class="notice-icon">📸</span>
-                    <p>
-                        <strong>¡Toma captura de este ticket!</strong>
-                        Envíame una captura de pantalla por WhatsApp para sellar la confirmación del plan.
-                    </p>
-                </div>
-
-                <div class="actions">
-                    <a id="whatsapp-confirm-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                        <span>📲</span>
-                        <span>Enviar por WhatsApp</span>
-                    </a>
-                    <a id="gcal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-                        <span>📆</span>
-                        <span>Agregar a Google Calendar</span>
-                    </a>
-                    <button type="button" class="btn btn-subtle" onclick="backToInvite()">
-                        ← Ver itinerario completo
-                    </button>
-                </div>
-            </section>
-
+          <div class="stop">
+            <span class="stop-dot"></span>
+            <span class="stop-time">4:45 PM</span>
+            <div class="stop-title">Doomsday en Cinemark</div>
+            <div class="stop-desc">Cerramos el día con función de película.</div>
+          </div>
         </div>
-    </main>
 
-    <!-- =========================================
-         MODAL: EDITAR DATOS
-         ========================================= -->
-    <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
-        <div class="modal">
-            <div class="modal-header">
-                <h3 id="edit-modal-title">✏️ Editar invitación</h3>
-                <button type="button" class="modal-close" onclick="closeEditModal()">✕</button>
-            </div>
-
-            <div class="form-group">
-                <label for="cfg-host">Tu nombre</label>
-                <input type="text" id="cfg-host" class="form-control" placeholder="Ej. Diego">
-            </div>
-            <div class="form-group">
-                <label for="cfg-friend">Nombre de tu amigo</label>
-                <input type="text" id="cfg-friend" class="form-control" placeholder="Ej. Carlos">
-            </div>
-            <div class="form-group">
-                <label for="cfg-date-label">Fecha (texto visible)</label>
-                <input type="text" id="cfg-date-label" class="form-control" placeholder="Ej. Sábado 2 de enero">
-            </div>
-            <div class="form-group">
-                <label for="cfg-date-iso">Fecha exacta (para Google Calendar)</label>
-                <input type="date" id="cfg-date-iso" class="form-control">
-            </div>
-
-            <div class="modal-footer">
-                <button type="button" class="btn btn-outline" style="flex:1" onclick="closeEditModal()">Cancelar</button>
-                <button type="button" class="btn btn-primary" style="flex:1" onclick="saveSettings()">Guardar</button>
-            </div>
+        <div class="actions">
+          <button id="btn-confirm" class="btn btn-primary" type="button">
+            Confirmar plan
+          </button>
         </div>
-    </div>
+      </div>
 
-    <div id="toast" class="toast"></div>
+      <!-- Vista 2: Ticket confirmado -->
+      <div id="view-confirmed" class="ticket-body hidden">
+        <div class="confirm-check">✓</div>
+        <h2 class="confirm-title">¡Cita pactada!</h2>
+        <p class="confirm-subtitle">Tu confirmación ya quedó registrada.</p>
 
-    <script>
-        const STORAGE_KEY = 'invitacion_plan_verde_v1';
+        <div class="screenshot-box">
+          📸 ¡Tómale captura de pantalla a este ticket y mándamela por WhatsApp!
+        </div>
 
-        const defaultData = {
-            hostName: '',
-            friendName: '',
-            dateLabel: 'Próxima salida',
-            dateIso: ''
-        };
+        <div class="summary-card">
+          <div class="summary-row">
+            <strong>10:00 AM</strong>
+            <span>Salvador del Mundo</span>
+          </div>
+          <div class="summary-row">
+            <strong>Almuerzo</strong>
+            <span>Pizza Italia San Benito</span>
+          </div>
+          <div class="summary-row">
+            <strong>Tarde</strong>
+            <span>Parque Bicentenario</span>
+          </div>
+          <div class="summary-row">
+            <strong>4:45 PM</strong>
+            <span>Doomsday · Cinemark</span>
+          </div>
+        </div>
 
-        let settings = { ...defaultData };
+        <div class="actions">
+          <a id="btn-whatsapp" class="btn btn-primary" href="#" target="_blank" rel="noopener">
+            Avisar por WhatsApp
+          </a>
+          <a id="btn-calendar" class="btn btn-secondary" href="#" target="_blank" rel="noopener">
+            Agregar a Google Calendar
+          </a>
+        </div>
+        <div id="notify-status" class="toast"></div>
+      </div>
+    </section>
+  </main>
 
-        function loadSettings() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    settings = { ...defaultData, ...JSON.parse(raw) };
-                }
-            } catch (err) {
-                console.error('Error al cargar localStorage:', err);
-            }
+  <script>
+    const FORMSPREE_ENDPOINT = "https://formspree.io/f/mrpkrrqy";
+
+    const viewInvite = document.getElementById("view-invite");
+    const viewConfirmed = document.getElementById("view-confirmed");
+    const btnConfirm = document.getElementById("btn-confirm");
+    const btnWhatsapp = document.getElementById("btn-whatsapp");
+    const btnCalendar = document.getElementById("btn-calendar");
+    const notifyStatus = document.getElementById("notify-status");
+
+    // Enlace de WhatsApp con mensaje listo
+    const waMessage = encodeURIComponent(
+      "¡Confirmo el plan! 🙌\n\n" +
+      "• 10:00 AM — Salvador del Mundo\n" +
+      "• Almuerzo — Pizza Italia San Benito\n" +
+      "• Tarde — Parque Bicentenario\n" +
+      "• 4:45 PM — Doomsday en Cinemark"
+    );
+    btnWhatsapp.href = `https://wa.me/?text=${waMessage}`;
+
+    // Enlace de Google Calendar
+    const calTitle = encodeURIComponent("Plan: Salvador del Mundo · Pizza Italia · Bicentenario · Doomsday");
+    const calDetails = encodeURIComponent(
+      "10:00 AM Salvador del Mundo -> Almuerzo en Pizza Italia San Benito -> Paseo por Parque Bicentenario -> 4:45 PM Doomsday en Cinemark."
+    );
+    const calLocation = encodeURIComponent("San Salvador, El Salvador");
+    btnCalendar.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calTitle}&details=${calDetails}&location=${calLocation}`;
+
+    // Enviar notificación automática vía Formspree
+    function sendNotification() {
+      fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          estado: "¡Cita confirmada!",
+          mensaje: "Tu amigo confirmó el itinerario: Salvador del Mundo -> Pizza Italia San Benito -> Parque Bicentenario -> Doomsday (Cinemark 4:45 PM).",
+          fecha_confirmacion: new Date().toLocaleString()
+        })
+      })
+      .then((res) => {
+        if (res.ok) {
+          notifyStatus.textContent = "Notificación enviada.";
         }
+      })
+      .catch(() => {
+        notifyStatus.textContent = "";
+      });
+    }
 
-        function persistSettings() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-            } catch (err) {
-                console.error('Error al guardar en localStorage:', err);
-            }
-        }
+    // Confeti simple en canvas
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
 
-        function renderSettings() {
-            const greetingEl = document.getElementById('display-greeting');
-            const dateEl = document.getElementById('display-date');
-            const summaryDateEl = document.getElementById('summary-date');
-            const confirmedSubEl = document.getElementById('confirmed-subtitle');
+      const colors = ["#1C4524", "#2E6F3E", "#F4E4D3", "#D4A373", "#DCE6DD"];
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.4,
+        w: Math.random() * 8 + 4,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speed: Math.random() * 3 + 2.5,
+        angle: Math.random() * 360,
+        spin: Math.random() * 6 - 3,
+        drift: Math.random() * 2 - 1
+      }));
 
-            const host = settings.hostName.trim();
-            const friend = settings.friendName.trim();
-            const dateText = settings.dateLabel.trim() || defaultData.dateLabel;
-
-            if (friend && host) {
-                greetingEl.textContent = `¡Hey, ${friend}! ${host} te invita`;
-            } else if (friend) {
-                greetingEl.textContent = `¡Hey, ${friend}!`;
-            } else if (host) {
-                greetingEl.textContent = `${host} te armó este plan`;
-            } else {
-                greetingEl.textContent = '¡Hey!';
-            }
-
-            dateEl.textContent = `📅 ${dateText}`;
-            summaryDateEl.textContent = dateText;
-            confirmedSubEl.textContent = friend
-                ? `¡Excelente, ${friend}! Ya quedó listo nuestro itinerario.`
-                : 'Excelente, ya quedó listo nuestro itinerario.';
-
-            updateActionLinks();
-        }
-
-        function updateActionLinks() {
-            const host = settings.hostName.trim();
-            const dateText = settings.dateLabel.trim() || defaultData.dateLabel;
-
-            // Enlace de confirmación por WhatsApp
-            const confirmMsg =
-                `${host ? `¡Hola ${host}! ` : '¡Hola! '}¡Cita pactada! Confirmo el plan 🙌\n` +
-                `📅 ${dateText}\n\n` +
-                `1) 10:00 AM — Salvador del Mundo (punto de encuentro)\n` +
-                `2) Almuerzo — Pizza Italia San Benito\n` +
-                `3) Tarde — Paseo por el Parque Bicentenario\n` +
-                `4) 4:45 PM — Película Doomsday en Cinemark\n\n` +
-                `¡Ahí te mando la captura también!`;
-            document.getElementById('whatsapp-confirm-link').href =
-                `https://wa.me/?text=${encodeURIComponent(confirmMsg)}`;
-
-            // Enlace de "Necesito ajustar algo" por WhatsApp
-            const adjustMsg =
-                `${host ? `Hola ${host}, ` : 'Hola, '}sobre el plan de ${dateText} (Salvador del Mundo, Pizza Italia, Bicentenario y Doomsday en Cinemark): necesito ajustar un detalle...`;
-            document.getElementById('adjust-whatsapp-link').href =
-                `https://wa.me/?text=${encodeURIComponent(adjustMsg)}`;
-
-            // Enlace de Google Calendar
-            const title = encodeURIComponent('Plan: Pizza Italia, Bicentenario y Doomsday');
-            const location = encodeURIComponent('Salvador del Mundo, San Salvador');
-            const details = encodeURIComponent(
-                'Itinerario:\n' +
-                '1) 10:00 AM — Punto de encuentro por el Salvador del Mundo.\n' +
-                '2) Almuerzo — Pizza Italia San Benito.\n' +
-                '3) Tarde — Paseo por el Parque Bicentenario.\n' +
-                '4) 4:45 PM — Película Doomsday en Cinemark.'
-            );
-
-            let dateParam = '';
-            if (settings.dateIso) {
-                const clean = settings.dateIso.replace(/-/g, '');
-                dateParam = `&dates=${clean}T100000/${clean}T193000`;
-            }
-
-            document.getElementById('gcal-link').href =
-                `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}&location=${location}${dateParam}`;
-        }
-
-        function confirmPlan() {
-            updateActionLinks();
-            document.getElementById('view-invite').classList.add('hidden');
-            document.getElementById('view-confirmed').classList.remove('hidden');
-            launchConfetti();
-            showToast('🎉 ¡Cita pactada!');
-        }
-
-        function backToInvite() {
-            document.getElementById('view-confirmed').classList.add('hidden');
-            document.getElementById('view-invite').classList.remove('hidden');
-        }
-
-        function openEditModal() {
-            document.getElementById('cfg-host').value = settings.hostName;
-            document.getElementById('cfg-friend').value = settings.friendName;
-            document.getElementById('cfg-date-label').value = settings.dateLabel;
-            document.getElementById('cfg-date-iso').value = settings.dateIso;
-            document.getElementById('edit-modal').classList.remove('hidden');
-        }
-
-        function closeEditModal() {
-            document.getElementById('edit-modal').classList.add('hidden');
-        }
-
-        function saveSettings() {
-            settings.hostName = document.getElementById('cfg-host').value.trim();
-            settings.friendName = document.getElementById('cfg-friend').value.trim();
-            settings.dateLabel = document.getElementById('cfg-date-label').value.trim() || defaultData.dateLabel;
-            settings.dateIso = document.getElementById('cfg-date-iso').value;
-
-            persistSettings();
-            renderSettings();
-            closeEditModal();
-            showToast('✅ Cambios guardados');
-        }
-
-        let toastTimer;
-        function showToast(text) {
-            const toast = document.getElementById('toast');
-            toast.textContent = text;
-            toast.classList.add('show');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
-        }
-
-        // Animación de confeti en tonos verdes y crema
-        function launchConfetti() {
-            const canvas = document.getElementById('confetti-canvas');
-            const ctx = canvas.getContext('2d');
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-
-            const colors = ['#1C4524', '#133119', '#3F7048', '#DCE6DD', '#F4E4D3', '#C9B39B'];
-            const particles = Array.from({ length: 90 }, () => ({
-                x: Math.random() * canvas.width,
-                y: -20 - Math.random() * (canvas.height * 0.35),
-                w: Math.random() * 9 + 5,
-                h: Math.random() * 5 + 4,
-                color: colors[Math.floor(Math.random() * colors.length)],
-                vy: Math.random() * 3 + 2.2,
-                vx: (Math.random() - 0.5) * 2.4,
-                angle: Math.random() * Math.PI * 2,
-                spin: (Math.random() - 0.5) * 0.16
-            }));
-
-            let frame = 0;
-            function draw() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                for (const p of particles) {
-                    p.y += p.vy;
-                    p.x += p.vx;
-                    p.angle += p.spin;
-                    ctx.save();
-                    ctx.translate(p.x, p.y);
-                    ctx.rotate(p.angle);
-                    ctx.fillStyle = p.color;
-                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-                    ctx.restore();
-                }
-                frame++;
-                if (frame < 170) {
-                    requestAnimationFrame(draw);
-                } else {
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-                }
-            }
-            draw();
-        }
-
-        // Cerrar modal al tocar fuera
-        document.getElementById('edit-modal').addEventListener('click', (e) => {
-            if (e.target.id === 'edit-modal') closeEditModal();
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+          p.y += p.speed;
+          p.x += p.drift;
+          p.angle += p.spin;
         });
+        frames++;
+        if (frames < 140) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
 
-        // Inicio
-        document.addEventListener('DOMContentLoaded', () => {
-            loadSettings();
-            renderSettings();
-        });
-    </script>
+    btnConfirm.addEventListener("click", () => {
+      viewInvite.classList.add("hidden");
+      viewConfirmed.classList.remove("hidden");
+      launchConfetti();
+      sendNotification();
+    });
+  </script>
 </body>
 </html>
