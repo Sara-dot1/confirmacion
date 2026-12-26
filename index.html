@@ -251,16 +251,6 @@
       background: var(--forest-dark);
     }
 
-    .btn-secondary {
-      background: var(--sage);
-      color: var(--forest-dark);
-      border: 1px solid var(--sage-border);
-    }
-
-    .btn-secondary:hover {
-      background: #cfddd0;
-    }
-
     /* Vista de Confirmación */
     .hidden {
       display: none !important;
@@ -434,6 +424,11 @@
           </div>
         </div>
 
+        <div class="actions">
+          <a id="btn-calendar" class="btn btn-primary" href="#" target="_blank" rel="noopener">
+            Agregar a Google Calendar
+          </a>
+        </div>
         <div id="notify-status" class="toast"></div>
       </div>
     </section>
@@ -445,19 +440,8 @@
     const viewInvite = document.getElementById("view-invite");
     const viewConfirmed = document.getElementById("view-confirmed");
     const btnConfirm = document.getElementById("btn-confirm");
-    const btnWhatsapp = document.getElementById("btn-whatsapp");
     const btnCalendar = document.getElementById("btn-calendar");
     const notifyStatus = document.getElementById("notify-status");
-
-    // Enlace de WhatsApp con mensaje listo
-    const waMessage = encodeURIComponent(
-      "¡Confirmo el plan! 🙌\n\n" +
-      "• 10:00 AM — Salvador del Mundo\n" +
-      "• Almuerzo — Pizza Italia San Benito\n" +
-      "• Tarde — Parque Bicentenario\n" +
-      "• 4:45 PM — Doomsday en Cinemark"
-    );
-    btnWhatsapp.href = `https://wa.me/?text=${waMessage}`;
 
     // Enlace de Google Calendar
     const calTitle = encodeURIComponent("Plan: Salvador del Mundo · Pizza Italia · Bicentenario · Doomsday");
